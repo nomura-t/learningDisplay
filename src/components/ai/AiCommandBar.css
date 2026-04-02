@@ -1,0 +1,251 @@
+/* AI toggle button - in nav bar */
+.ai-toggle-btn {
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  margin-left: auto;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.ai-toggle-btn:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+/* AI command bar - dropdown from nav */
+.ai-command-bar {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 420px;
+  max-height: 450px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.ai-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ai-close {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.ai-close:hover {
+  color: var(--text-primary);
+}
+
+/* Quick actions */
+.ai-quick-actions {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ai-action-btn {
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ai-action-btn:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: white;
+}
+
+.ai-action-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Input area */
+.ai-input-area {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  resize: vertical;
+  outline: none;
+  line-height: 1.5;
+}
+
+.ai-input:focus {
+  border-color: var(--accent-color);
+}
+
+.ai-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ai-input:disabled {
+  opacity: 0.5;
+}
+
+.ai-run-btn {
+  align-self: flex-end;
+  border: none;
+  background: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  transition: opacity 0.15s;
+}
+
+.ai-run-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.ai-run-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Status */
+.ai-status {
+  padding: 10px 16px;
+  font-size: 12px;
+  border-top: 1px solid var(--border-color);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.ai-status.running {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-color);
+}
+
+.ai-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.ai-status.success {
+  color: var(--text-secondary);
+}
+
+.ai-output {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ai-status.error {
+  color: var(--color-danger);
+}
+
+/* Added entries */
+.ai-added {
+  margin-bottom: 8px;
+}
+
+.ai-added-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-success);
+  margin-bottom: 6px;
+}
+
+.ai-added-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ai-added-link {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  text-align: left;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.1s;
+}
+
+.ai-added-link:hover {
+  background: var(--bg-hover);
+}
+
+.ai-added-link::before {
+  content: "→ ";
+  opacity: 0.5;
+}
+
+.ai-output-details {
+  margin-top: 6px;
+}
+
+.ai-output-details summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ai-output-details summary:hover {
+  color: var(--text-secondary);
+}
